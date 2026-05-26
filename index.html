@@ -23,9 +23,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 html { scroll-behavior: smooth; }
-
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--blue-900);
@@ -33,7 +31,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ── CONSTELLATION ── */
 #canvas-bg {
   position: fixed;
   top: 0; left: 0;
@@ -42,7 +39,7 @@ body {
   pointer-events: none;
 }
 
-/* ── NAV ── */
+/* NAV */
 nav {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -50,51 +47,99 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 60px;
+  padding: 16px 24px;
   backdrop-filter: blur(20px);
-  background: rgba(3,7,30,0.6);
+  background: rgba(3,7,30,0.85);
   border-bottom: 0.5px solid rgba(59,130,246,0.15);
 }
-
 .nav-logo {
   font-family: 'Syne', sans-serif;
   font-weight: 800;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: -0.5px;
   color: var(--white);
   text-decoration: none;
 }
-
 .nav-logo span { color: var(--blue-400); }
-
 .nav-links {
   display: flex;
-  gap: 36px;
+  gap: 24px;
   list-style: none;
 }
-
 .nav-links a {
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0.3px;
   transition: color 0.2s;
 }
-
 .nav-links a:hover { color: var(--white); }
-
 .nav-cta {
   background: var(--blue-500);
   color: var(--white) !important;
-  padding: 9px 22px;
+  padding: 8px 16px;
   border-radius: 8px;
   font-weight: 500 !important;
+  font-size: 13px !important;
   transition: background 0.2s !important;
 }
-.nav-cta:hover { background: var(--blue-400) !important; color: var(--white) !important; }
+.nav-cta:hover { background: var(--blue-400) !important; }
 
-/* ── HERO ── */
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 57px; left: 0; right: 0;
+  background: rgba(3,7,30,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid rgba(59,130,246,0.15);
+  z-index: 99;
+  flex-direction: column;
+  padding: 16px 24px 24px;
+  gap: 0;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid rgba(59,130,246,0.08);
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--white); }
+.mobile-menu .m-cta {
+  margin-top: 16px;
+  background: var(--blue-500);
+  color: var(--white) !important;
+  text-align: center;
+  padding: 13px !important;
+  border-radius: 10px;
+  font-weight: 500;
+  border-bottom: none !important;
+}
+
+/* HERO */
 .hero {
   position: relative;
   z-index: 1;
@@ -104,9 +149,8 @@ nav {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 120px 40px 80px;
+  padding: 120px 24px 80px;
 }
-
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -114,16 +158,15 @@ nav {
   background: rgba(59,130,246,0.12);
   border: 0.5px solid rgba(59,130,246,0.35);
   border-radius: 100px;
-  padding: 6px 16px;
-  font-size: 12px;
+  padding: 6px 14px;
+  font-size: 11px;
   color: var(--blue-300);
   letter-spacing: 0.8px;
   text-transform: uppercase;
   font-weight: 500;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
   animation: fadeUp 0.8s ease both;
 }
-
 .hero-badge::before {
   content: '';
   width: 6px; height: 6px;
@@ -131,49 +174,42 @@ nav {
   border-radius: 50%;
   animation: pulse 2s infinite;
 }
-
 @keyframes pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.5; transform: scale(1.4); }
 }
-
 .hero h1 {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(44px, 7vw, 88px);
+  font-size: clamp(38px, 10vw, 88px);
   font-weight: 800;
   line-height: 1.0;
   letter-spacing: -2px;
   max-width: 900px;
   animation: fadeUp 0.9s 0.1s ease both;
 }
-
-.hero h1 em {
-  font-style: normal;
-  color: var(--blue-400);
-}
-
+.hero h1 em { font-style: normal; color: var(--blue-400); }
 .hero-sub {
-  margin-top: 24px;
-  font-size: clamp(16px, 2vw, 20px);
+  margin-top: 20px;
+  font-size: clamp(15px, 4vw, 20px);
   color: var(--text-muted);
-  max-width: 600px;
+  max-width: 560px;
   line-height: 1.7;
   font-weight: 300;
   animation: fadeUp 1s 0.2s ease both;
 }
-
 .hero-actions {
-  margin-top: 48px;
+  margin-top: 36px;
   display: flex;
-  gap: 16px;
+  gap: 12px;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
   animation: fadeUp 1s 0.3s ease both;
 }
-
 .btn-primary {
   background: var(--blue-500);
   color: var(--white);
-  padding: 14px 32px;
+  padding: 13px 28px;
   border-radius: 10px;
   font-size: 15px;
   font-weight: 500;
@@ -181,15 +217,12 @@ nav {
   transition: all 0.2s;
   border: none;
   cursor: pointer;
+  white-space: nowrap;
 }
-.btn-primary:hover {
-  background: var(--blue-400);
-  transform: translateY(-1px);
-}
-
+.btn-primary:hover { background: var(--blue-400); transform: translateY(-1px); }
 .btn-ghost {
   color: var(--text-muted);
-  padding: 14px 24px;
+  padding: 13px 20px;
   border-radius: 10px;
   font-size: 15px;
   font-weight: 400;
@@ -198,11 +231,11 @@ nav {
   display: flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
 }
 .btn-ghost:hover { color: var(--white); }
-
 .hero-scroll {
-  margin-top: 80px;
+  margin-top: 60px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -211,161 +244,136 @@ nav {
   font-size: 12px;
   animation: fadeUp 1s 0.5s ease both;
 }
-
 .scroll-line {
-  width: 1px;
-  height: 40px;
+  width: 1px; height: 40px;
   background: linear-gradient(to bottom, var(--blue-400), transparent);
   animation: scrollAnim 2s infinite;
 }
-
 @keyframes scrollAnim {
   0% { transform: scaleY(0); transform-origin: top; }
   50% { transform: scaleY(1); transform-origin: top; }
   51% { transform: scaleY(1); transform-origin: bottom; }
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
-
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ── STATS ── */
+/* STATS */
 .stats-strip {
   position: relative;
   z-index: 1;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 0;
   border-top: 0.5px solid rgba(59,130,246,0.15);
   border-bottom: 0.5px solid rgba(59,130,246,0.15);
   background: rgba(5,22,80,0.4);
   backdrop-filter: blur(10px);
 }
-
 .stat-item {
-  flex: 1;
+  flex: 1 1 120px;
   max-width: 220px;
-  padding: 36px 24px;
+  min-width: 100px;
+  padding: 28px 16px;
   text-align: center;
   border-right: 0.5px solid rgba(59,130,246,0.12);
 }
 .stat-item:last-child { border-right: none; }
-
 .stat-num {
   font-family: 'Syne', sans-serif;
-  font-size: 40px;
+  font-size: 36px;
   font-weight: 800;
   color: var(--blue-300);
   line-height: 1;
 }
-
 .stat-label {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.8px;
 }
 
-/* ── SECTIONS ── */
+/* SECTIONS */
 section {
   position: relative;
   z-index: 1;
-  padding: 100px 60px;
+  padding: 72px 24px;
   max-width: 1200px;
   margin: 0 auto;
 }
-
 .section-tag {
   font-size: 11px;
   color: var(--blue-400);
   text-transform: uppercase;
   letter-spacing: 1.5px;
   font-weight: 500;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
-
 .section-title {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(28px, 4vw, 46px);
+  font-size: clamp(26px, 6vw, 46px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -1px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
-
 .section-sub {
-  font-size: 17px;
+  font-size: 16px;
   color: var(--text-muted);
   line-height: 1.75;
   max-width: 560px;
   font-weight: 300;
 }
 
-/* ── SOBRE ── */
+/* SOBRE */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 80px;
+  gap: 60px;
   align-items: center;
 }
-
-.about-visual {
-  position: relative;
-}
-
-.phone-mockup {
-  width: 240px;
-  margin: 0 auto;
-  display: block;
-}
-
+.phone-mockup { width: 200px; margin: 0 auto; display: block; }
 .phone-frame {
   background: linear-gradient(160deg, #1648b8, #051650);
-  border-radius: 36px;
-  padding: 16px;
+  border-radius: 32px;
+  padding: 14px;
   border: 1px solid rgba(59,130,246,0.3);
   box-shadow: 0 40px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
 }
-
 .phone-screen {
   background: var(--blue-900);
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 9/16;
   display: flex;
   flex-direction: column;
-  padding: 20px 16px;
-  gap: 10px;
+  padding: 16px 12px;
+  gap: 8px;
 }
-
 .phone-topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
+  font-size: 9px;
   color: var(--text-muted);
 }
-
 .phone-map-area {
   flex: 1;
   background: linear-gradient(135deg, #0a2472 0%, #051650 100%);
-  border-radius: 12px;
+  border-radius: 10px;
   position: relative;
   overflow: hidden;
 }
-
 .map-grid {
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   background-image:
     linear-gradient(rgba(59,130,246,0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(59,130,246,0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-size: 20px 20px;
 }
-
 .map-route {
   position: absolute;
   top: 50%; left: 20%;
@@ -373,7 +381,6 @@ section {
   background: var(--blue-400);
   transform: translateY(-50%);
 }
-
 .map-dot {
   position: absolute;
   width: 10px; height: 10px;
@@ -381,89 +388,73 @@ section {
   background: var(--blue-400);
   border: 2px solid var(--white);
 }
-
-.map-dot.start { top: 50%; left: 20%; transform: translate(-50%, -50%); }
-.map-dot.end { top: 50%; right: 20%; transform: translate(50%, -50%); background: #10b981; }
-
+.map-dot.start { top: 50%; left: 20%; transform: translate(-50%,-50%); }
+.map-dot.end { top: 50%; right: 20%; transform: translate(50%,-50%); background: #10b981; }
 .warning-pin {
   position: absolute;
   top: 35%; left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%,-50%);
   background: #f59e0b;
   color: #000;
-  font-size: 8px;
+  font-size: 7px;
   font-weight: 700;
-  padding: 2px 6px;
+  padding: 2px 5px;
   border-radius: 4px;
 }
-
 .phone-card {
-  background: rgba(22, 72, 184, 0.3);
+  background: rgba(22,72,184,0.3);
   border: 0.5px solid rgba(59,130,246,0.2);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 9px;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 8px;
 }
-
 .phone-card-title { color: var(--blue-300); font-weight: 500; margin-bottom: 4px; }
 .phone-card-row { display: flex; justify-content: space-between; color: var(--text-muted); margin-top: 3px; }
 .phone-card-value { color: var(--white); }
 
-/* ── FEATURES ── */
-.features-section { background: rgba(5,22,80,0.25); }
-
+/* FEATURES */
 .features-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 60px;
+  gap: 16px;
+  margin-top: 48px;
 }
-
 .feature-card {
   background: rgba(255,255,255,0.03);
   border: 0.5px solid rgba(59,130,246,0.15);
-  border-radius: 16px;
-  padding: 32px 28px;
+  border-radius: 14px;
+  padding: 24px 20px;
   transition: all 0.3s;
 }
-
 .feature-card:hover {
   background: rgba(59,130,246,0.07);
   border-color: rgba(59,130,246,0.4);
   transform: translateY(-4px);
 }
-
 .feature-icon {
-  width: 44px; height: 44px;
+  width: 40px; height: 40px;
   border-radius: 10px;
   background: rgba(59,130,246,0.15);
   display: flex; align-items: center; justify-content: center;
-  margin-bottom: 20px;
-  font-size: 20px;
+  margin-bottom: 16px;
+  font-size: 18px;
 }
-
 .feature-card h3 {
   font-family: 'Syne', sans-serif;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
+.feature-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
 
-.feature-card p {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-
-/* ── HOW IT WORKS ── */
+/* HOW IT WORKS */
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0;
-  margin-top: 60px;
+  margin-top: 48px;
   position: relative;
 }
-
 .steps-grid::before {
   content: '';
   position: absolute;
@@ -471,12 +462,7 @@ section {
   width: 80%; height: 1px;
   background: linear-gradient(to right, transparent, var(--blue-600), transparent);
 }
-
-.step-item {
-  text-align: center;
-  padding: 0 16px;
-}
-
+.step-item { text-align: center; padding: 0 12px; }
 .step-num {
   width: 56px; height: 56px;
   border-radius: 50%;
@@ -487,205 +473,123 @@ section {
   font-size: 20px;
   font-weight: 800;
   color: var(--blue-300);
-  margin: 0 auto 20px;
+  margin: 0 auto 16px;
   position: relative;
   z-index: 1;
 }
+.step-item h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.step-item p { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
 
-.step-item h4 {
-  font-family: 'Syne', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.step-item p {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
-/* ── MERCADO ── */
+/* MERCADO */
 .market-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 60px;
+  gap: 16px;
+  margin-top: 48px;
 }
-
-.market-card {
-  border-radius: 16px;
-  padding: 32px;
-  position: relative;
-  overflow: hidden;
-}
-
+.market-card { border-radius: 14px; padding: 24px 20px; }
 .market-card.tam { background: rgba(59,130,246,0.12); border: 0.5px solid rgba(59,130,246,0.25); }
 .market-card.sam { background: rgba(22,72,184,0.15); border: 0.5px solid rgba(22,72,184,0.3); }
 .market-card.som { background: rgba(5,22,80,0.4); border: 0.5px solid rgba(59,130,246,0.35); }
-
 .market-label {
   font-family: 'Syne', sans-serif;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
   color: var(--blue-300);
-  margin-bottom: 12px;
-}
-
-.market-card h3 {
-  font-family: 'Syne', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
   margin-bottom: 10px;
 }
+.market-card h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.market-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
 
-.market-card p {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-
-/* ── TEAM ── */
+/* TEAM */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 60px;
+  gap: 16px;
+  margin-top: 48px;
 }
-
 .team-card {
   background: rgba(255,255,255,0.03);
   border: 0.5px solid rgba(59,130,246,0.12);
   border-radius: 14px;
-  padding: 24px 20px;
+  padding: 20px 16px;
   transition: border-color 0.2s;
 }
 .team-card:hover { border-color: rgba(59,130,246,0.35); }
-
 .team-avatar {
-  width: 48px; height: 48px;
+  width: 44px; height: 44px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
   display: flex; align-items: center; justify-content: center;
   font-family: 'Syne', sans-serif;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--white);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
+.team-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px; line-height: 1.4; }
+.team-card .ra { font-size: 11px; color: var(--blue-400); margin-bottom: 6px; }
+.team-card .role { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
 
-.team-card h4 {
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 4px;
-}
-
-.team-card .ra {
-  font-size: 11px;
-  color: var(--blue-400);
-  margin-bottom: 8px;
-}
-
-.team-card .role {
-  font-size: 12px;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-/* ── FUTURE ── */
-.future-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 48px;
-}
-
+/* FUTURE */
+.future-list { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
 .future-item {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   align-items: flex-start;
-  padding: 20px 24px;
+  padding: 18px 20px;
   background: rgba(255,255,255,0.02);
   border: 0.5px solid rgba(59,130,246,0.1);
   border-radius: 12px;
   transition: all 0.2s;
 }
-
-.future-item:hover {
-  background: rgba(59,130,246,0.06);
-  border-color: rgba(59,130,246,0.3);
-}
-
+.future-item:hover { background: rgba(59,130,246,0.06); border-color: rgba(59,130,246,0.3); }
 .future-num {
   font-family: 'Syne', sans-serif;
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 800;
   color: rgba(59,130,246,0.25);
   line-height: 1;
-  min-width: 40px;
+  min-width: 36px;
 }
+.future-item h4 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+.future-item p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
 
-.future-item h4 {
-  font-family: 'Syne', sans-serif;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.future-item p {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-
-/* ── CTA ── */
+/* CTA */
 .cta-section {
   text-align: center;
-  padding: 100px 40px;
+  padding: 80px 24px;
   position: relative;
   z-index: 1;
   border-top: 0.5px solid rgba(59,130,246,0.1);
 }
-
 .cta-section h2 {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(30px, 5vw, 56px);
+  font-size: clamp(26px, 7vw, 56px);
   font-weight: 800;
   letter-spacing: -1.5px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
+.cta-section p { font-size: 16px; color: var(--text-muted); margin-bottom: 36px; font-weight: 300; }
 
-.cta-section p {
-  font-size: 17px;
-  color: var(--text-muted);
-  margin-bottom: 40px;
-  font-weight: 300;
-}
-
-/* ── FOOTER ── */
+/* FOOTER */
 footer {
   position: relative;
   z-index: 1;
   border-top: 0.5px solid rgba(59,130,246,0.1);
-  padding: 32px 60px;
+  padding: 28px 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 12px;
 }
-
-.footer-logo {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 18px;
-  color: var(--white);
-}
-
+.footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 17px; color: var(--white); }
 .footer-logo span { color: var(--blue-400); }
 
-/* ── DIVIDER ── */
 .section-divider {
   position: relative;
   z-index: 1;
@@ -694,24 +598,64 @@ footer {
   background: linear-gradient(to right, transparent, rgba(59,130,246,0.2), transparent);
 }
 
-/* ── SCROLL REVEAL ── */
 .reveal {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
-.reveal.visible {
-  opacity: 1;
-  transform: none;
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .hero { padding: 100px 20px 60px; }
+  .hero h1 { letter-spacing: -1px; }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .btn-primary, .btn-ghost { width: 100%; justify-content: center; text-align: center; }
+  .hero-scroll { margin-top: 40px; }
+
+  .stats-strip { flex-wrap: wrap; }
+  .stat-item { flex: 1 1 45%; border-right: none; border-bottom: 0.5px solid rgba(59,130,246,0.1); }
+  .stat-item:nth-child(odd) { border-right: 0.5px solid rgba(59,130,246,0.12); }
+  .stat-item:nth-last-child(-n+2) { border-bottom: none; }
+
+  section { padding: 56px 20px; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .about-visual { order: -1; }
+  .phone-mockup { width: 160px; }
+
+  .features-grid { grid-template-columns: 1fr; gap: 12px; }
+  .feature-card { padding: 20px 16px; }
+
+  .steps-grid { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  .steps-grid::before { display: none; }
+
+  .market-grid { grid-template-columns: 1fr; gap: 12px; }
+  .market-card { padding: 20px 16px; }
+
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .team-card { padding: 16px 12px; }
+  .team-card h4 { font-size: 12px; }
+
+  .future-item { padding: 14px 16px; gap: 12px; }
+  .future-num { font-size: 20px; min-width: 28px; }
+
+  footer { flex-direction: column; text-align: center; align-items: center; }
+
+  /* full-width overrides for padded sections */
+  section[id="funcionalidades"] > div,
+  section[id="mercado"] > div,
+  section[id="futuro"] > div {
+    padding: 0 20px !important;
+  }
 }
 
-@media (max-width: 768px) {
-  nav { padding: 16px 24px; }
-  .nav-links { display: none; }
-  section { padding: 60px 24px; }
-  .about-grid, .features-grid, .steps-grid, .market-grid, .team-grid { grid-template-columns: 1fr; }
-  .steps-grid::before { display: none; }
-  footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+@media (max-width: 400px) {
+  .team-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -730,7 +674,20 @@ footer {
     <li><a href="#equipe">Equipe</a></li>
     <li><a href="https://wander-safe-play.lovable.app/" class="nav-cta">Ver Projeto</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#sobre" class="m-link">Sobre</a>
+  <a href="#funcionalidades" class="m-link">Funcionalidades</a>
+  <a href="#como-funciona" class="m-link">Como Funciona</a>
+  <a href="#mercado" class="m-link">Mercado</a>
+  <a href="#equipe" class="m-link">Equipe</a>
+  <a href="https://wander-safe-play.lovable.app/" class="m-cta">Ver Projeto ↗</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -752,22 +709,10 @@ footer {
 
 <!-- STATS -->
 <div class="stats-strip">
-  <div class="stat-item">
-    <div class="stat-num">6</div>
-    <div class="stat-label">Integrantes</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">78</div>
-    <div class="stat-label">Pontuação SUS</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">5</div>
-    <div class="stat-label">Estudos Futuros</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">3</div>
-    <div class="stat-label">ODS Alcançados</div>
-  </div>
+  <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Integrantes</div></div>
+  <div class="stat-item"><div class="stat-num">78</div><div class="stat-label">Pontuação SUS</div></div>
+  <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Estudos Futuros</div></div>
+  <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">ODS Alcançados</div></div>
 </div>
 
 <!-- SOBRE -->
@@ -778,16 +723,13 @@ footer {
       <div class="section-tag reveal">Introdução</div>
       <h2 class="section-title reveal">Mobilidade urbana<br>para todos</h2>
       <p class="section-sub reveal">A falta de infraestrutura adequada — calçadas irregulares, iluminação deficiente, obstáculos — prejudica cadeirantes, idosos e pessoas com dificuldades de locomoção. O EasyWalk nasce para mudar esse cenário.</p>
-      <p class="section-sub reveal" style="margin-top: 16px;">Por meio do mapeamento colaborativo em tempo real e de elementos de gamificação, transformamos cidadãos comuns em agentes ativos da acessibilidade urbana.</p>
+      <p class="section-sub reveal" style="margin-top:14px">Por meio do mapeamento colaborativo em tempo real e de elementos de gamificação, transformamos cidadãos comuns em agentes ativos da acessibilidade urbana.</p>
     </div>
     <div class="about-visual reveal">
       <div class="phone-mockup">
         <div class="phone-frame">
           <div class="phone-screen">
-            <div class="phone-topbar">
-              <span>EasyWalk</span>
-              <span>●●● 98%</span>
-            </div>
+            <div class="phone-topbar"><span>EasyWalk</span><span>●●● 98%</span></div>
             <div class="phone-map-area">
               <div class="map-grid"></div>
               <div class="map-route"></div>
@@ -797,18 +739,9 @@ footer {
             </div>
             <div class="phone-card">
               <div class="phone-card-title">Rota mais acessível</div>
-              <div class="phone-card-row">
-                <span>Distância</span>
-                <span class="phone-card-value">420m</span>
-              </div>
-              <div class="phone-card-row">
-                <span>Acessibilidade</span>
-                <span class="phone-card-value" style="color:#10b981">Alta ✓</span>
-              </div>
-              <div class="phone-card-row">
-                <span>Alertas</span>
-                <span class="phone-card-value" style="color:#f59e0b">1 aviso</span>
-              </div>
+              <div class="phone-card-row"><span>Distância</span><span class="phone-card-value">420m</span></div>
+              <div class="phone-card-row"><span>Acessibilidade</span><span class="phone-card-value" style="color:#10b981">Alta ✓</span></div>
+              <div class="phone-card-row"><span>Alertas</span><span class="phone-card-value" style="color:#f59e0b">1 aviso</span></div>
             </div>
           </div>
         </div>
@@ -819,42 +752,18 @@ footer {
 
 <!-- FUNCIONALIDADES -->
 <div class="section-divider"></div>
-<section id="funcionalidades" style="background: rgba(5,22,80,0.2); max-width: 100%; padding: 100px 0;">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 0 60px;">
+<section id="funcionalidades" style="max-width:100%; padding:72px 0;">
+  <div style="max-width:1200px; margin:0 auto; padding:0 60px;">
     <div class="section-tag reveal" style="text-align:center">Funcionalidades</div>
-    <h2 class="section-title reveal" style="text-align:center; max-width: 500px; margin: 0 auto 8px;">O que o EasyWalk oferece</h2>
-    <p class="section-sub reveal" style="text-align:center; margin: 0 auto;">Ferramentas pensadas para quem precisa — e para quem quer fazer a diferença.</p>
+    <h2 class="section-title reveal" style="text-align:center; max-width:500px; margin:0 auto 8px;">O que o EasyWalk oferece</h2>
+    <p class="section-sub reveal" style="text-align:center; margin:0 auto 0;">Ferramentas pensadas para quem precisa — e para quem quer fazer a diferença.</p>
     <div class="features-grid">
-      <div class="feature-card reveal">
-        <div class="feature-icon">🗺️</div>
-        <h3>Mapeamento Colaborativo</h3>
-        <p>Usuários registram em tempo real buracos, obstáculos, iluminação ruim e riscos nas calçadas e vias públicas.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">🎮</div>
-        <h3>Gamificação</h3>
-        <p>Sistema de pontos e recompensas incentiva a participação contínua, tornando o registro de ocorrências uma experiência engajante.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">🔔</div>
-        <h3>Alertas de Risco</h3>
-        <p>Notificações sobre locais perigosos, baixa iluminação e condições adversas no caminho do usuário.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">🏛️</div>
-        <h3>Conexão com Prefeituras</h3>
-        <p>Dados e ocorrências enviados diretamente aos órgãos públicos para agilizar a identificação e correção de problemas urbanos.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">♿</div>
-        <h3>Filtros de Acessibilidade</h3>
-        <p>Sinalizações e filtros que auxiliam na navegação segura, considerando diferentes tipos de terreno e níveis de acessibilidade.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-icon">📍</div>
-        <h3>Navegação em Tempo Real</h3>
-        <p>Rotas otimizadas para pedestres com foco em segurança e acessibilidade, integradas a APIs de geolocalização.</p>
-      </div>
+      <div class="feature-card reveal"><div class="feature-icon">🗺️</div><h3>Mapeamento Colaborativo</h3><p>Usuários registram em tempo real buracos, obstáculos, iluminação ruim e riscos nas calçadas e vias públicas.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🎮</div><h3>Gamificação</h3><p>Sistema de pontos e recompensas incentiva a participação contínua, tornando o registro de ocorrências uma experiência engajante.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🔔</div><h3>Alertas de Risco</h3><p>Notificações sobre locais perigosos, baixa iluminação e condições adversas no caminho do usuário.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">🏛️</div><h3>Conexão com Prefeituras</h3><p>Dados e ocorrências enviados diretamente aos órgãos públicos para agilizar a identificação e correção de problemas urbanos.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">♿</div><h3>Filtros de Acessibilidade</h3><p>Sinalizações e filtros que auxiliam na navegação segura, considerando diferentes tipos de terreno e níveis de acessibilidade.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon">📍</div><h3>Navegação em Tempo Real</h3><p>Rotas otimizadas para pedestres com foco em segurança e acessibilidade, integradas a APIs de geolocalização.</p></div>
     </div>
   </div>
 </section>
@@ -864,54 +773,26 @@ footer {
 <section id="como-funciona">
   <div class="section-tag reveal" style="text-align:center">Metodologia</div>
   <h2 class="section-title reveal" style="text-align:center">Como funciona</h2>
-  <p class="section-sub reveal" style="text-align:center; margin: 0 auto 0;">Quatro passos para uma cidade mais acessível.</p>
+  <p class="section-sub reveal" style="text-align:center; margin:0 auto 0;">Quatro passos para uma cidade mais acessível.</p>
   <div class="steps-grid">
-    <div class="step-item reveal">
-      <div class="step-num">01</div>
-      <h4>Baixe o app</h4>
-      <p>Instale o EasyWalk e cadastre-se gratuitamente na plataforma.</p>
-    </div>
-    <div class="step-item reveal">
-      <div class="step-num">02</div>
-      <h4>Navegue com segurança</h4>
-      <p>Escolha sua rota com base nos filtros de acessibilidade e alertas da comunidade.</p>
-    </div>
-    <div class="step-item reveal">
-      <div class="step-num">03</div>
-      <h4>Reporte ocorrências</h4>
-      <p>Registre buracos, obstáculos e riscos em tempo real enquanto caminha.</p>
-    </div>
-    <div class="step-item reveal">
-      <div class="step-num">04</div>
-      <h4>Ganhe recompensas</h4>
-      <p>Acumule pontos por cada contribuição e ajude a construir cidades mais acessíveis.</p>
-    </div>
+    <div class="step-item reveal"><div class="step-num">01</div><h4>Baixe o app</h4><p>Instale o EasyWalk e cadastre-se gratuitamente na plataforma.</p></div>
+    <div class="step-item reveal"><div class="step-num">02</div><h4>Navegue com segurança</h4><p>Escolha sua rota com base nos filtros de acessibilidade e alertas da comunidade.</p></div>
+    <div class="step-item reveal"><div class="step-num">03</div><h4>Reporte ocorrências</h4><p>Registre buracos, obstáculos e riscos em tempo real enquanto caminha.</p></div>
+    <div class="step-item reveal"><div class="step-num">04</div><h4>Ganhe recompensas</h4><p>Acumule pontos por cada contribuição e ajude a construir cidades mais acessíveis.</p></div>
   </div>
 </section>
 
 <!-- MERCADO -->
 <div class="section-divider"></div>
-<section id="mercado" style="background: rgba(5,22,80,0.2); max-width: 100%; padding: 100px 0;">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 0 60px;">
+<section id="mercado" style="max-width:100%; padding:72px 0;">
+  <div style="max-width:1200px; margin:0 auto; padding:0 60px;">
     <div class="section-tag reveal">Estudo de Mercado</div>
     <h2 class="section-title reveal">TAM · SAM · SOM</h2>
     <p class="section-sub reveal">O potencial do EasyWalk vai muito além de quem tem mobilidade reduzida.</p>
     <div class="market-grid">
-      <div class="market-card tam reveal">
-        <div class="market-label">TAM</div>
-        <h3>Mercado Total</h3>
-        <p>Toda a população urbana que utiliza deslocamento a pé — centenas de milhões de pessoas no Brasil e no mundo.</p>
-      </div>
-      <div class="market-card sam reveal">
-        <div class="market-label">SAM</div>
-        <h3>Mercado Endereçável</h3>
-        <p>Pessoas com mobilidade reduzida, idosos e usuários interessados em mobilidade urbana mais segura e acessível.</p>
-      </div>
-      <div class="market-card som reveal">
-        <div class="market-label">SOM</div>
-        <h3>Mercado Obtenível</h3>
-        <p>Usuários de smartphones em cidades médias e grandes dispostos a aderir à plataforma na fase inicial de lançamento.</p>
-      </div>
+      <div class="market-card tam reveal"><div class="market-label">TAM</div><h3>Mercado Total</h3><p>Toda a população urbana que utiliza deslocamento a pé — centenas de milhões de pessoas no Brasil e no mundo.</p></div>
+      <div class="market-card sam reveal"><div class="market-label">SAM</div><h3>Mercado Endereçável</h3><p>Pessoas com mobilidade reduzida, idosos e usuários interessados em mobilidade urbana mais segura e acessível.</p></div>
+      <div class="market-card som reveal"><div class="market-label">SOM</div><h3>Mercado Obtenível</h3><p>Usuários de smartphones em cidades médias e grandes dispostos a aderir à plataforma na fase inicial de lançamento.</p></div>
     </div>
   </div>
 </section>
@@ -921,89 +802,29 @@ footer {
 <section id="equipe">
   <div class="section-tag reveal" style="text-align:center">Equipe</div>
   <h2 class="section-title reveal" style="text-align:center">Quem fez o EasyWalk</h2>
-  <p class="section-sub reveal" style="text-align:center; margin: 0 auto;">Orientador: Prof. Evandro Veronez · FACENS ADS – 1º Semestre 2026</p>
+  <p class="section-sub reveal" style="text-align:center; margin:0 auto;">Orientador: Prof. Evandro Veronez · FACENS ADS – 1º Semestre 2026</p>
   <div class="team-grid">
-    <div class="team-card reveal">
-      <div class="team-avatar">MB</div>
-      <h4>Marcos Vieira Branco Neto</h4>
-      <div class="ra">RA 263909</div>
-      <div class="role"></div>
-    </div>
-    <div class="team-card reveal">
-      <div class="team-avatar">PH</div>
-      <h4>Pedro Henrique de S. Carvalho</h4>
-      <div class="ra">RA 264272</div>
-      <div class="role"></div>
-    </div>
-    <div class="team-card reveal">
-      <div class="team-avatar">RC</div>
-      <h4>Raul Campolim J. de Souza</h4>
-      <div class="ra">RA 263567</div>
-      <div class="role"></div>
-    </div>
-    <div class="team-card reveal">
-      <div class="team-avatar">FM</div>
-      <h4>Felipe Matheus G. de Lima</h4>
-      <div class="ra">RA 251208</div>
-      <div class="role"></div>
-    </div>
-    <div class="team-card reveal">
-      <div class="team-avatar">OQ</div>
-      <h4>Otávio Quintilliano F. Santos</h4>
-      <div class="ra">RA 263609</div>
-      <div class="role"></div>
-    </div>
-    <div class="team-card reveal">
-      <div class="team-avatar">GD</div>
-      <h4>Gabriel De Milite Sanches</h4>
-      <div class="ra">RA 263284</div>
-      <div class="role"></div>
-    </div>
+    <div class="team-card reveal"><div class="team-avatar">MB</div><h4>Marcos Vieira Branco Neto</h4><div class="ra">RA 263909</div><div class="role">Gestor · Front-end · Testes</div></div>
+    <div class="team-card reveal"><div class="team-avatar">PH</div><h4>Pedro Henrique de S. Carvalho</h4><div class="ra">RA 264272</div><div class="role">Scrum Master · PO · Requisitos</div></div>
+    <div class="team-card reveal"><div class="team-avatar">RC</div><h4>Raul Campolim J. de Souza</h4><div class="ra">RA 263567</div><div class="role">Back-end · Deploy · Suporte</div></div>
+    <div class="team-card reveal"><div class="team-avatar">FM</div><h4>Felipe Matheus G. de Lima</h4><div class="ra">RA 251208</div><div class="role">UX/UI · Front-end · Usabilidade</div></div>
+    <div class="team-card reveal"><div class="team-avatar">OQ</div><h4>Otávio Quintilliano F. Santos</h4><div class="ra">RA 263609</div><div class="role">Dados · IA · Back-end</div></div>
+    <div class="team-card reveal"><div class="team-avatar">GD</div><h4>Gabriel De Milite Sanches</h4><div class="ra">RA 263284</div><div class="role">Acessibilidade · Full-stack</div></div>
   </div>
 </section>
 
 <!-- ESTUDOS FUTUROS -->
 <div class="section-divider"></div>
-<section id="futuro" style="background: rgba(5,22,80,0.2); max-width: 100%; padding: 100px 0;">
-  <div style="max-width: 800px; margin: 0 auto; padding: 0 60px;">
+<section id="futuro" style="max-width:100%; padding:72px 0;">
+  <div style="max-width:800px; margin:0 auto; padding:0 60px;">
     <div class="section-tag reveal">Estudos Futuros</div>
     <h2 class="section-title reveal">O próximo passo</h2>
     <div class="future-list">
-      <div class="future-item reveal">
-        <div class="future-num">01</div>
-        <div>
-          <h4>Inteligência Artificial</h4>
-          <p>Visão computacional para identificar automaticamente falhas em calçadas pela câmera do celular, sem necessidade de digitação.</p>
-        </div>
-      </div>
-      <div class="future-item reveal">
-        <div class="future-num">02</div>
-        <div>
-          <h4>Comandos de Voz</h4>
-          <p>Interface de voz completa para auxiliar pessoas com deficiência visual ou limitações motoras na navegação.</p>
-        </div>
-      </div>
-      <div class="future-item reveal">
-        <div class="future-num">03</div>
-        <div>
-          <h4>Dashboard para Prefeituras</h4>
-          <p>Painel de monitoramento direto para órgãos públicos, transformando alertas da comunidade em ordens de serviço automáticas.</p>
-        </div>
-      </div>
-      <div class="future-item reveal">
-        <div class="future-num">04</div>
-        <div>
-          <h4>Feedback Háptico</h4>
-          <p>Vibrações diferenciadas no smartphone para alertar sobre perigos em tempo real, sem que o usuário precise olhar para a tela.</p>
-        </div>
-      </div>
-      <div class="future-item reveal">
-        <div class="future-num">05</div>
-        <div>
-          <h4>Análise Preditiva</h4>
-          <p>Machine learning para prever a degradação de vias com base em dados históricos e meteorológicos, antecipando riscos.</p>
-        </div>
-      </div>
+      <div class="future-item reveal"><div class="future-num">01</div><div><h4>Inteligência Artificial</h4><p>Visão computacional para identificar automaticamente falhas em calçadas pela câmera do celular.</p></div></div>
+      <div class="future-item reveal"><div class="future-num">02</div><div><h4>Comandos de Voz</h4><p>Interface de voz para auxiliar pessoas com deficiência visual ou limitações motoras na navegação.</p></div></div>
+      <div class="future-item reveal"><div class="future-num">03</div><div><h4>Dashboard para Prefeituras</h4><p>Painel de monitoramento direto para órgãos públicos, transformando alertas em ordens de serviço automáticas.</p></div></div>
+      <div class="future-item reveal"><div class="future-num">04</div><div><h4>Feedback Háptico</h4><p>Vibrações diferenciadas no smartphone para alertar sobre perigos em tempo real.</p></div></div>
+      <div class="future-item reveal"><div class="future-num">05</div><div><h4>Análise Preditiva</h4><p>Machine learning para prever a degradação de vias com base em dados históricos e meteorológicos.</p></div></div>
     </div>
   </div>
 </section>
@@ -1013,133 +834,94 @@ footer {
 <section class="cta-section">
   <h2 class="reveal">Pronto para caminhar<br>com <em style="color:var(--blue-400); font-style:normal">responsabilidade</em>?</h2>
   <p class="reveal">Junte-se ao movimento por cidades mais acessíveis, seguras e inteligentes.</p>
-  <a href="https://wander-safe-play.lovable.app/" class="btn-primary reveal" style="display:inline-block">Conhecer o EasyWalk</a>
+  <a href="https://wander-safe-play.lovable.app/" class="btn-primary reveal" style="display:inline-block">Conhecer o EasyWalk ↗</a>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">Easy<span>Walk</span></div>
-  <div>FACENS · CST em Análise e Desenvolvimento de Sistemas · 2026</div>
-  <div>Projeto UPX I · Prof. Evandro Veronez</div>
+  <div>FACENS · CST em ADS · 2026</div>
+  <div>UPX I · Prof. Evandro Veronez</div>
 </footer>
 
 <script>
-// ── CONSTELLATION CANVAS ──
 const canvas = document.getElementById('canvas-bg');
 const ctx = canvas.getContext('2d');
 let W, H, mouse = { x: -9999, y: -9999 };
-const NODES = 120;
-const MAX_DIST = 140;
-const MOUSE_DIST = 180;
+const NODES = 100, MAX_DIST = 130, MOUSE_DIST = 160;
 let nodes = [];
 
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
 function initNodes() {
   nodes = [];
   for (let i = 0; i < NODES; i++) {
-    nodes.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.8 + 0.6,
-    });
+    nodes.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.35, vy: (Math.random()-.5)*.35, r: Math.random()*1.8+.6 });
   }
 }
-
 function draw() {
-  ctx.clearRect(0, 0, W, H);
-
-  // draw connections
-  for (let i = 0; i < nodes.length; i++) {
+  ctx.clearRect(0,0,W,H);
+  for (let i=0; i<nodes.length; i++) {
     const a = nodes[i];
-
-    // node to mouse
-    const mdx = a.x - mouse.x;
-    const mdy = a.y - mouse.y;
-    const md = Math.sqrt(mdx * mdx + mdy * mdy);
+    const mdx=a.x-mouse.x, mdy=a.y-mouse.y, md=Math.sqrt(mdx*mdx+mdy*mdy);
     if (md < MOUSE_DIST) {
-      const alpha = (1 - md / MOUSE_DIST) * 0.6;
-      ctx.beginPath();
-      ctx.strokeStyle = `rgba(96,165,250,${alpha})`;
-      ctx.lineWidth = 0.8;
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(mouse.x, mouse.y);
-      ctx.stroke();
+      ctx.beginPath(); ctx.strokeStyle=`rgba(96,165,250,${(1-md/MOUSE_DIST)*.6})`; ctx.lineWidth=.8;
+      ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
     }
-
-    for (let j = i + 1; j < nodes.length; j++) {
-      const b = nodes[j];
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      const d = Math.sqrt(dx * dx + dy * dy);
-      if (d < MAX_DIST) {
-        const alpha = (1 - d / MAX_DIST) * 0.25;
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(59,130,246,${alpha})`;
-        ctx.lineWidth = 0.6;
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
+    for (let j=i+1; j<nodes.length; j++) {
+      const b=nodes[j], dx=a.x-b.x, dy=a.y-b.y, d=Math.sqrt(dx*dx+dy*dy);
+      if (d<MAX_DIST) {
+        ctx.beginPath(); ctx.strokeStyle=`rgba(59,130,246,${(1-d/MAX_DIST)*.25})`; ctx.lineWidth=.6;
+        ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
       }
     }
   }
-
-  // draw nodes
   for (const n of nodes) {
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(96,165,250,0.7)';
-    ctx.fill();
-
-    // move
-    n.x += n.vx;
-    n.y += n.vy;
-
-    // mouse repel
-    const dx = n.x - mouse.x;
-    const dy = n.y - mouse.y;
-    const d = Math.sqrt(dx * dx + dy * dy);
-    if (d < 100) {
-      n.x += (dx / d) * 0.8;
-      n.y += (dy / d) * 0.8;
-    }
-
-    // bounce
-    if (n.x < 0 || n.x > W) n.vx *= -1;
-    if (n.y < 0 || n.y > H) n.vy *= -1;
+    ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fillStyle='rgba(96,165,250,.7)'; ctx.fill();
+    n.x+=n.vx; n.y+=n.vy;
+    const dx=n.x-mouse.x, dy=n.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy);
+    if (d<100) { n.x+=(dx/d)*.8; n.y+=(dy/d)*.8; }
+    if (n.x<0||n.x>W) n.vx*=-1;
+    if (n.y<0||n.y>H) n.vy*=-1;
   }
-
   requestAnimationFrame(draw);
 }
 
-window.addEventListener('mousemove', e => {
-  mouse.x = e.clientX;
-  mouse.y = e.clientY;
-});
-
+window.addEventListener('mousemove', e => { mouse.x=e.clientX; mouse.y=e.clientY; });
+window.addEventListener('touchmove', e => { mouse.x=e.touches[0].clientX; mouse.y=e.touches[0].clientY; }, {passive:true});
 window.addEventListener('resize', () => { resize(); initNodes(); });
+resize(); initNodes(); draw();
 
-resize();
-initNodes();
-draw();
-
-// ── SCROLL REVEAL ──
+// Scroll reveal
 const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver(entries => {
+new IntersectionObserver(entries => {
+  entries.forEach((e,i) => { if (e.isIntersecting) { setTimeout(()=>e.target.classList.add('visible'),i*60); } });
+}, {threshold:.1}).observe || reveals.forEach(el => {
+  new IntersectionObserver(([e]) => { if(e.isIntersecting){e.target.classList.add('visible');} },{threshold:.1}).observe(el);
+});
+// fix: use proper individual observe
+const obs = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
     if (entry.isIntersecting) {
       setTimeout(() => entry.target.classList.add('visible'), i * 60);
-      observer.unobserve(entry.target);
+      obs.unobserve(entry.target);
     }
   });
 }, { threshold: 0.1 });
+reveals.forEach(el => obs.observe(el));
 
-reveals.forEach(el => observer.observe(el));
+// Hamburger
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.m-link, .m-cta').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
 </script>
 </body>
 </html>
